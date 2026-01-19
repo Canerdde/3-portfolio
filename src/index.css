@@ -1,0 +1,127 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  /* Mobile viewport fix */
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: #111;
+  color: white;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Basic Button Style for reuse if needed outside of inline styles */
+.cta-button {
+  background: white;
+  color: black;
+  padding: 15px 40px;
+  border-radius: 40px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.cta-button:hover {
+  transform: scale(1.05);
+}
+
+/* Scrollbar hiding if necessary, though ScrollControls handles a virtual scroller usually */
+/* Cursor */
+.cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  background-color: white;
+  border-radius: 50%;
+  z-index: 9999999;
+  /* Super high to appear above menu */
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  margin-top: -4px;
+  /* Center offset */
+  margin-left: -4px;
+}
+
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  /* Animated via JS animate API so default top/left doesn't matter much if overridden, but good to set */
+  left: 0;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  z-index: 9999998;
+  /* Just below dot */
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+/* Loading Screen */
+.loadingScreen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background-color: #000000;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  color: white;
+  transition: opacity 1s ease-in-out;
+  pointer-events: none;
+}
+
+.loadingScreen--started {
+  opacity: 0;
+}
+
+.loadingScreen__board {
+  text-align: center;
+}
+
+.loadingScreen__title {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 20px;
+  font-family: monospace;
+}
+
+.loadingScreen__percentage {
+  font-size: 4rem;
+  font-weight: 900;
+  color: #a78bfa;
+}
+
+.loadingScreen__progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: #333;
+}
+
+.loadingScreen__progress__value {
+  height: 100%;
+  background-color: #a78bfa;
+  box-shadow: 0 0 10px #a78bfa;
+  transition: width 0.2s;
+}
+
+/* Hide default cursor */
+body {
+  cursor: none;
+}
